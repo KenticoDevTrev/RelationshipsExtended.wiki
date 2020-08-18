@@ -43,6 +43,8 @@ The Edit Relationship also automatically gives a “read only” view to the “
   * If this is checked, and the Vertical Listing UI element that controls this uses the RelationshipsExtended.RelationshipVerticalTabExtender extender class, then this element will automatically hide if the current page matches neither the Left nor the Right conditions.
 * Show New Page
   * You can configure this to allow the user to easily add a new page if they don’t see one that they wish to select.
+* Site
+  * If you have a multiple site environment, you can specify which Site (or all) you wish to relate nodes on.
 * Selector Type
   * There are two selection types available for you to choose from. 
   * A UniSelector so you can easily search and find items
