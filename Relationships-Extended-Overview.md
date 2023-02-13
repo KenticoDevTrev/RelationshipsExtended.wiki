@@ -77,7 +77,14 @@ Those of you who have used the Advanced Category Selector already pretty much kn
 * Where / Order by: You can further control what categories show and what order they show in (order only applicable I believe on list view)
 ## Edit Bindings (Tree+Order Support)
 The normal Edit bindings UI page template is great for Object to Object, non-ordered bindings.  However, it lacked two features: The ability to support Node binding (it couldn’t figure out that the NodeID was the ParentObjectID), and it didn’t support Orderable Bindings.  This of course, corrects that.
+
 ### Noteworthy Properties
+* Object Type
+  * The Top "Object Type" should match the parent object type, not the binding object type.  There must be an `ObjectID=#` in the resolved url for the tool to operate properly.  Ex `Demo.Foo` for the binding `Demo.FooBar`
+* Binding Object Type
+  * This should be the Binding Info type, the TypeInfo should have `IsBinding = true` to show up.  This would be `Demo.FooBar` in the binding `Demo.FooBar`
+* Target Object Type
+  * This should be what you are binding to your parent object.  Ex `Demo.Bar` in the binding `Demo.FooBar`
 * Bind on Primary Node Only
   * There’s this little thing called a Linked Node, which is a Node that really is just a placeholder, linking to the actual node.  The Linked node has its own NodeID, therefore technically can have its own bound objects. Check this and it will automatically convert the Linked Page’s NodeID to the NodeID of the page it’s linked to.
 * WhereCondition
@@ -90,3 +97,4 @@ FooID = {% Convert.ToInt(UIContext.ParentObjectID, -1) @%}
 * Use Custom Edit Extender
   * You can add your own Custom UI extender, as noted in the warning, you will need to leverage the original extender in creating your own, which is both in the source code of this documentation, but also in the Documentation tab of the Edit Binding (Tree+Order Support) WEBPART
 
+### Note on "No Object Found"
