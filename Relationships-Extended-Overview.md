@@ -80,7 +80,8 @@ The normal Edit bindings UI page template is great for Object to Object, non-ord
 
 ### Noteworthy Properties
 * Object Type
-  * The Top "Object Type" should match the parent object type, not the binding object type.  There must be an `ObjectID=#` in the resolved url for the tool to operate properly.  Ex `Demo.Foo` for the binding `Demo.FooBar`
+  * The Top "Object Type" should match the parent object type, not the binding object type.   Ex `Demo.Foo` for the binding `Demo.FooBar`.
+  * There must be an `ObjectID=#` in the resolved url for the tool to operate properly, otherwise you will get a **No object type selected**
 * Binding Object Type
   * This should be the Binding Info type, the TypeInfo should have `IsBinding = true` to show up.  This would be `Demo.FooBar` in the binding `Demo.FooBar`
 * Target Object Type
@@ -96,5 +97,3 @@ or sometimes
 FooID = {% Convert.ToInt(UIContext.ParentObjectID, -1) @%}
 * Use Custom Edit Extender
   * You can add your own Custom UI extender, as noted in the warning, you will need to leverage the original extender in creating your own, which is both in the source code of this documentation, but also in the Documentation tab of the Edit Binding (Tree+Order Support) WEBPART
-
-### Note on "No Object Found"
